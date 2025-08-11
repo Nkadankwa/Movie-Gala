@@ -1,0 +1,30 @@
+<!--pages/auth/auth.wxml-->
+<view class="auth-container">
+  <text class="auth-title">{{isRegisterMode ? 'Register' : 'Login'}}</text>
+
+  <view class="input-group">
+    <text class="label">Username:</text>
+    <input class="input-field" type="text" placeholder="Enter username" bindinput="onUsernameInput" value="{{username}}"/>
+  </view>
+
+  <view class="input-group">
+    <text class="label">Password:</text>
+    <input class="input-field" type="password" placeholder="Enter password" bindinput="onPasswordInput" value="{{password}}"/>
+  </view>
+
+  <view wx:if="{{isRegisterMode}}" class="input-group">
+    <text class="label">Confirm Password:</text>
+    <input class="input-field" type="password" placeholder="Confirm password" bindinput="onConfirmPasswordInput" value="{{confirmPassword}}"/>
+  </view>
+
+  <text wx:if="{{error}}" class="error-message">{{error}}</text>
+
+  <button class="auth-submit-button" bindtap="authenticate">
+    {{isRegisterMode ? 'Register' : 'Login'}}
+  </button>
+
+  <view class="toggle-mode-section">
+    <text class="toggle-text">{{isRegisterMode ? 'Already have an account?' : 'Dont have an account?'}}</text>
+    <text class="toggle-link" bindtap="toggleMode">{{isRegisterMode ? 'Login here' : 'Register here'}}</text>
+  </view>
+</view>
