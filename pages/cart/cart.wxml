@@ -1,0 +1,39 @@
+<view class="cart-page">
+
+<view wx:if="{{loading}}" class="status-view">
+  <text class="status-text">Loading your cart...</text>
+</view>
+
+<view wx:elif="{{error}}" class="status-view">
+  <text class="status-text error-text">{{error}}</text>
+</view>
+
+<view wx:elif="{{cartItems.length === 0}}" class="status-view">
+  <text class="status-text empty-cart-text">Your cart is empty!</text>
+</view>
+
+<view wx:else class="cart-main-content">
+  
+  <view class="cart-list-section">
+    <view wx:for="{{cartItems}}" wx:for-item="item" wx:key="imdbID" class="cart-item-card">
+      <image class="movie-poster" mode="aspectFill" src="{{item.poster}}"></image>
+      <view class="item-info">
+        <text class="movie-title" bindtap="goToDetail" data-id="{{item.imdbID}}" data-title="{{item.title}}">{{item.title}}</text>
+        <text class="movie-price">${{item.price}}</text>
+      </view>
+      <view class="item-actions">
+        <text class="remove-icon" bindtap="removeItem" data-id="{{item.imdbID}}">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{cartItems.length > 0}}" class="summary-card-fixed">
+    <view class="summary-line">
+      <text class="summary-label">Total:</text>
+      <text class="summary-value">${{totalPrice}}</text>
+    </view>
+    <button class="checkout-btn" bindtap="checkout">Pay</button>
+  </view>
+
+</view>
+</view>
