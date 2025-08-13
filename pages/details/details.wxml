@@ -1,0 +1,42 @@
+<view class="details-page">
+
+<view wx:if="{{loading}}" class="status-indicator">
+  <text class="status-text">Loading movie details...</text>
+</view>
+
+<view wx:else class="details-content">
+  
+  <view class="poster-section">
+    <image class="movie-poster" src="{{movie.poster}}" mode="aspectFill"></image>
+    <view class="poster-overlay"></view>
+  </view>
+  
+  <view class="info-card">
+    <text class="title">{{movie.title}}</text>
+    <view class="rating-and-meta">
+      <text class="rating">★ {{movie.rating}}</text>
+      <text class="meta-separator"> | </text>
+      <text class="meta">{{movie.duration}}</text>
+      <text class="meta-separator"> | </text>
+      <text class="meta">{{movie.genre}}</text>
+    </view>
+    <view class="description-section">
+      <text class="description-title">Synopsis: </text>
+      <text class="description-text">{{movie.description}}</text>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{!loading}}" class="action-bar-fixed">
+  <view class="price-section">
+    <text class="price-label">Price</text>
+    <text class="price-value">${{movie.price}}</text>
+  </view>
+  
+  <view class="button-section">
+    <button wx:if="{{!inCart && !purchased}}" class="action-button primary-btn" bindtap="addToCart">Add to Cart</button>
+    <button wx:if="{{inCart && !purchased}}" class="action-button purchase-btn" bindtap="purchaseMovie">Purchase</button>
+    <button wx:if="{{purchased}}" class="action-button review-btn" bindtap="navigateToReview">Review</button>
+  </view>
+</view>
+</view>
