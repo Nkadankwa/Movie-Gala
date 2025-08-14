@@ -1,0 +1,51 @@
+<!--pages/home/home.wxml-->
+<view class="search-bar">
+  <input
+      class="search-input"
+      type="text"
+      placeholder="Search for movies..."
+      bindinput="onSearchInput"
+      value="{{searchQuery}}"
+      confirm-type="search"
+      bindconfirm="onSearchConfirm" />
+    <text class="search-icon">🔍</text>
+  </view>
+
+  <view class="swiper1-view" wx:if="{{swiperImages.length}}">
+  <swiper class="swiper1" indicator-dots autoplay interval="3000" circular>
+    <block wx:for="{{swiperImages}}" wx:key="imdbID">
+      <swiper-item>
+        <view class="slideview">
+          <image 
+            class="slide1" 
+            bindtap="goToDetail" 
+            mode="aspectFill" 
+            src="{{item.poster}}" 
+            data-id="{{item.imdbID}}" 
+            data-title="{{item.title}}" />
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+</view>
+
+
+
+
+
+<view>
+<scroll-view scroll-y="true" class="Actioncontainer1">
+  <view class="Actioncontainer1-item" wx:for="{{movies}}" wx:for-item="item" wx:key="imdbID" bind:tap="goToDetail" data-id="{{item.imdbID}}" data-title="{{item.Title}}">
+    <image class="Actioncontainer1-image" mode="scaleToFill" src="{{item.Poster}}"
+  lazy-load="true"
+  data-id="{{movie.imdbID}}" data-src="{{movie.poster}}" binderror="onImageError"
+></image>
+    <text class="songTitle">{{item.Title}}</text>
+    <text class="Description">{{item.Year}}</text>
+  </view>
+  
+  
+</scroll-view>
+</view>
+
+
