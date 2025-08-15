@@ -1,0 +1,73 @@
+<view class="profile-page">
+
+<view wx:if="{{!isLoggedIn}}" class="auth-wrapper">
+  <text class="auth-prompt">Log in or register to manage your profile.</text>
+  <button bindtap="goToAuth" class="auth-button">Sign In / Sign Up</button>
+</view>
+
+<view wx:else class="profile-content">
+  <view class="user-profile-card">
+    <view class="user-avatar-wrapper" bindtap="changeProfilePicture">
+      <image class="user-avatar" mode="aspectFill" src="{{profilePictureUrl || '/images/default_avatar.png'}}"></image>
+      <view class="add-remove-overlay">
+        <text>+</text>
+      </view>
+    </view>
+
+    <view class="user-info">
+      <text class="username-text">{{username}}</text>
+    </view>
+
+    <view class="menu-icon-wrapper" bindtap="toggleMenu">
+      <text class="menu-icon">⋮</text>
+      <view wx:if="{{showMenu}}" class="dropdown-menu">
+        <text class="menu-item" bindtap="goToLogs">View Logs</text>
+        <text class="menu-item" bindtap="logout">Log out</text>
+        <text class="menu-item" bindtap="removeProfilePicture">Remove Profile Picture</text>
+
+      </view>
+    </view>
+  </view>
+  
+  <view class="tabs-container">
+    <view class="tab-item {{activeTab === 'purchases' ? 'active-tab' : ''}}" bindtap="switchTab" data-tab="purchases">
+      <text>My Purchased Collections</text>
+    </view>
+    <view class="tab-item {{activeTab === 'reviews' ? 'active-tab' : ''}}" bindtap="switchTab" data-tab="reviews">
+      <text>My Reviews</text>
+    </view>
+  </view>
+  
+  <view class="content-container">
+    <view wx:if="{{activeTab === 'purchases'}}" class="purchases-tab-content">
+      <view wx:if="{{loadingPurchases}}" class="status-message">Loading purchases...</view>
+      <view wx:elif="{{purchaseError}}" class="status-message error-message">{{purchaseError}}</view>
+      <view wx:elif="{{purchasedMovies.length === 0}}" class="status-message">You haven't purchased any movies yet.</view>
+      <view wx:else class="movie-list">
+        <view wx:for="{{purchasedMovies}}" wx:for-item="movie" wx:key="imdbID" class="movie-item" bindtap="goToDetail" data-id="{{movie.imdbID}}" data-title="{{movie.title}}">
+          <image class="movie-poster" mode="aspectFill" src="{{movie.poster}}"></image>
+          <text class="movie-title">{{movie.title}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:if="{{activeTab === 'reviews'}}" class="reviews-tab-content">
+      <view wx:if="{{loadingReviews}}" class="status-message">Loading reviews...</view>
+      <view wx:elif="{{reviewError}}" class="status-message error-message">{{reviewError}}</view>
+      <view wx:elif="{{myReviews.length === 0}}" class="status-message">You haven't submitted any reviews yet.</view>
+      <scroll-view wx:else scroll-y class="reviews-list">
+        <view wx:for="{{myReviews}}" wx:for-item="review" wx:key="reviewId" class="review-card" bindlongpress="longPressReview" data-id="{{review.movieId}}">
+          <view class="review-header">
+            <image class="review-movie-poster" mode="aspectFill" src="{{review.moviePoster}}"></image>
+            <view class="review-movie-info">
+              <text class="review-movie-title" bindtap="goToDetail" data-id="{{review.movieId}}" data-title="{{review.movieTitle}}">{{review.movieTitle}}</text>
+              <text class="review-rating-display">Rating: {{review.rating}}/5</text>
+            </view>
+          </view>
+          <text class="review-content">{{review.content}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
+</view>
