@@ -1,0 +1,22 @@
+<!--pages/map/map.wxml-->
+<view class="map-container">
+  <map
+    id="myMap"
+    class="myMap"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    markers="{{allMarkers}}"
+    polyline="{{polyline}}"
+    include-points="{{includePoints}}"
+    bindmarkertap="onMarkerTap"
+    bindtap="onMapTap"
+    show-location
+  ></map>
+
+  <view class="controls">
+    <button bindtap="getNextMarker" class="next-marker-button">Next Marker</button>
+    <button bindtap="getNextCinemaMarker" class="next-marker-button">Next Cinemas</button>
+
+  </view>
+</view>
