@@ -1,0 +1,35 @@
+<!--pages/news/news.wxml-->
+<view class="news-container">
+
+  <view wx:if="{{loading && newsMovies.length === 0}}" class="loading-indicator">
+    <text>Loading latest movies...</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-message">
+    <text>{{error}}</text>
+  </view>
+
+  <view wx:elif="{{newsMovies.length === 0 && !loading}}" class="empty-message">
+    <text>No movie news available at the moment.</text>
+  </view>
+
+  <scroll-view
+    wx:else
+    scroll-y
+    class="news-list"
+    bindscrolltolower="onReachBottom"
+    refresher-enabled="{{true}}"
+    bindrefresherrefresh="onPullDownRefresh"
+    refresher-triggered="{{loading}}"
+  >
+  <view class="news-item" wx:for="{{newsMovies}}" wx:key="index" 
+      bindtap="openNews" 
+      data-url="{{item.link}}">
+  <text class="news-title" >{{item.title}}</text>
+  <text class="news-overview">{{item.description}}</text>
+  <text class="news-year">{{item.pubDate}}</text>
+
+</view>
+
+    </scroll-view>
+</view>

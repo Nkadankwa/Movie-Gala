@@ -1,0 +1,64 @@
+/* pages/news/news.wxss */
+.news-container {
+  padding: 20px;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.loading-indicator, .error-message, .empty-message {
+  text-align: center;
+  padding: 50px 0;
+  color: #666;
+  font-size: 16px;
+}
+
+.news-list {
+  flex: 1; 
+  height: 1px; 
+}
+
+.news-item {
+  display: block;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+  padding: 15px;
+}
+
+.news-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.news-year {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.news-overview {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.4; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; 
+  -webkit-box-orient: vertical;
+  margin-bottom: 8px;
+}
+
+
+.loading-more, .no-more-data {
+  text-align: center;
+  padding: 15px 0;
+  color: #999;
+  font-size: 14px;
+}
