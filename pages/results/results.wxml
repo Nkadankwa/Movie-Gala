@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="header">
+    <text class="title">{{searchQuery ? 'Results for "' + searchQuery + '"' : 'Search Results'}}</text>
+  </view>
+
+  <view wx:if="{{loading && movies.length === 0}}" class="loading-indicator">
+    <text>Loading results...</text>
+  </view>
+
+  <view wx:if="{{error}}" class="error-message">
+    <text>Error: {{error}}</text>
+    <button bindtap="onPullDownRefresh">Retry</button>
+  </view>
+
+  <scroll-view
+    scroll-y
+    class="movie-list-scroll-view"
+    bindscrolltolower="onReachBottom"
+    refresher-enabled="true"
+    bindrefresherrefresh="onPullDownRefresh"
+    refresher-triggered="{{loading && movies.length === 0}}"
+  >
+    <view class="movie-grid" wx:if="{{movies.length > 0}}">
+      <block wx:for="{{movies}}" wx:key="imdbID">
+        <view class="movie-item" bindtap="goToDetail" data-id="{{item.imdbID}}" data-title="{{item.Title}}">
+          <image class="movie-poster" mode="aspectFill" src="{{item.Poster}}" lazy-load />
+          <view class="movie-info">
+            <text class="movie-title">{{item.Title}}</text>
+            <text class="movie-year">{{item.Year}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:else-if="{{!loading && !error}}" class="no-results">
+      <text>No results found for "{{searchQuery}}".</text>
+    </view>
+
+    <view wx:if="{{loading && movies.length > 0}}" class="loading-more">
+      <text>Loading more...</text>
+    </view>
+
+    <view wx:if="{{!hasMore && movies.length > 0}}" class="no-more-movies">
+      <text>No more results.</text>
+    </view>
+  </scroll-view>
+</view>
