@@ -1,0 +1,45 @@
+<view class="review-container">
+  <view wx:if="{{loading}}" class="loading-indicator">
+    <text>Loading movie details...</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-message">
+    <text>{{error}}</text>
+    <button wx:if="{{error === 'You must be logged in to leave a review.'}}"
+            bindtap="goToAuth" class="error-button">Go to Login</button>
+  </view>
+
+  <view wx:else class="review-content-area">
+    <view class="movie-info-section">
+      <image class="movie-poster" mode="aspectFill" src="{{movie.poster}}"></image>
+      <view class="movie-text-details">
+        <text class="movie-title">{{movie.title}}</text>
+        <text class="movie-year">({{movie.year}})</text>
+      </view>
+    </view>
+
+    <view class="rating-section">
+      <text class="rating-label">Your Rating:</text>
+      <view class="stars">
+        <block wx:for="{{[1, 2, 3, 4, 5]}}" wx:for-item="starValue" wx:key="*this">
+          <text class="star-symbol {{starValue <= rating ? 'filled' : 'empty'}}"
+                data-rating="{{starValue}}"
+                bindtap="onRatingChange">
+            {{starValue <= rating ? '★' : '☆'}}
+          </text>
+        </block>
+      </view>
+    </view>
+
+    <view class="review-text-section">
+      <text class="review-text-label">Your Review:</text>
+      <textarea class="review-textarea"
+                placeholder="Write your review here..."
+                value="{{reviewContent}}"
+                bindinput="onReviewInput"
+                maxlength="500"></textarea>
+    </view>
+
+    <button class="submit-review-button" bindtap="submitReview">{{submitButtonText}}</button>
+  </view>
+</view>

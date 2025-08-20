@@ -1,0 +1,131 @@
+/* pages/review/review.wxss */
+.review-container {
+  padding: 20px;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+
+.loading-indicator, .error-message {
+  text-align: center;
+  padding: 50px 0;
+  color: #666;
+  font-size: 16px;
+}
+
+.error-message .error-button {
+    margin-top: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    width: auto;
+    display: inline-block;
+}
+
+.review-content-area {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.movie-info-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.movie-poster {
+  width: 90px;
+  height: 135px; 
+  border-radius: 8px;
+  margin-right: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.movie-text-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.movie-year {
+  font-size: 16px;
+  color: #777;
+}
+
+.rating-section {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.rating-label {
+  display: block;
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+}
+
+.star-symbol {
+  font-size: 40px; 
+  margin: 0 5px;
+  line-height: 1; 
+  display: inline-block; 
+}
+
+.star-symbol.filled {
+  color: #FFD700; 
+}
+
+.star-symbol.empty {
+  color: #ccc;
+}
+
+
+.review-text-section {
+  margin-bottom: 25px;
+}
+
+.review-text-label {
+  display: block;
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.review-textarea {
+  width: 100%;
+  height: 150px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #333;
+  box-sizing: border-box; 
+}
+
+.submit-review-button {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 0;
+  border-radius: 8px;
+  font-size: 18px;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto; 
+}
